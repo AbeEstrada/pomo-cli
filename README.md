@@ -25,9 +25,10 @@ This project uses [`just`](https://github.com/casey/just) as a command runner an
 ## Usage
 
 ```
-pomo <duration>(s|m|h)
+pomo <duration>[s|m|h]
 
-Example: pomo 5s  (for 5 seconds)
+Example: pomo 25  (for 25 minutes, default unit)
+         pomo 5s  (for 5 seconds)
          pomo 2m  (for 2 minutes)
          pomo 1h  (for 1 hour)
 ```

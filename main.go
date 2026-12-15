@@ -22,10 +22,22 @@ func formatSeconds(seconds int) string {
 	}
 }
 
+func parseDuration(s string) (time.Duration, error) {
+	duration, err := time.ParseDuration(s)
+	if err != nil {
+		if d, errWithMin := time.ParseDuration(s + "m"); errWithMin == nil {
+			return d, nil
+		}
+		return 0, err
+	}
+	return duration, nil
+}
+
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Usage:   pomo <duration>(s|m|h)")
-		fmt.Println("Example: pomo 5s  (for 5 seconds)")
+		fmt.Println("Usage:   pomo <duration>[s|m|h]")
+		fmt.Println("Example: pomo 25  (for 25 minutes, default unit)")
+		fmt.Println("         pomo 5s  (for 5 seconds)")
 		fmt.Println("         pomo 2m  (for 2 minutes)")
 		fmt.Println("         pomo 1h  (for 1 hour)")
 		return
@@ -36,7 +48,7 @@ func main() {
 
 	durationStr := os.Args[1]
 
-	duration, err := time.ParseDuration(durationStr)
+	duration, err := parseDuration(durationStr)
 	if err != nil {
 		fmt.Printf("Error parsing duration '%s': %v\n", durationStr, err)
 		return
